@@ -1,259 +1,837 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="JanSetu — a public awareness guide to government schemes and cyber scam prevention in India.">
-<title>JanSetu | Schemes & Cyber Safety</title>
+<meta name="description" content="JanSetu Cyber Safety - Learn to recognise online scams and protect yourself.">
+<title>JanSetu | Cyber Safety</title>
+
 <style>
-:root{--navy:#10243e;--blue:#1d5ed8;--sky:#eaf2ff;--ink:#182538;--muted:#627086;--line:#e5eaf1;--bg:#f6f8fc;--green:#16845b;--red:#c43b45;--amber:#9b6500;--white:#fff;--shadow:0 12px 35px rgba(20,40,75,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1120px,92%);margin:auto}.topbar{background:var(--navy);color:#dce8fa;font-size:13px;padding:8px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.navin{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;color:var(--navy);letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#1d5ed8,#19a078);display:grid;place-items:center;color:white;font-weight:900}.navlinks{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:650}.navlinks a{color:#34445b}.navlinks .pill{background:var(--blue);color:white;padding:10px 15px;border-radius:10px}.menu{display:none;background:white;border:1px solid var(--line);padding:8px 11px;border-radius:9px}.hero{background:radial-gradient(circle at 85% 15%,#315e9d 0,transparent 28%),linear-gradient(120deg,#10243e,#173e70);color:white;padding:76px 0 68px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff18;border:1px solid #ffffff35;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:20px 0}.hero p{color:#d8e5f7;max-width:620px;font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:11px;padding:13px 18px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px}.primary{background:#fff;color:#12315a}.secondary{background:#ffffff18;color:white;border:1px solid #ffffff50}.hero-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:22px;padding:23px;backdrop-filter:blur(8px)}.shield{width:76px;height:76px;background:#ffffff20;border-radius:22px;display:grid;place-items:center;font-size:38px;margin-bottom:18px}.hero-card h3{margin:0 0 7px;font-size:20px}.hero-card p{font-size:14px;margin:0;color:#d8e5f7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.stat{border-top:1px solid #ffffff40;padding-top:12px}.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:#c7d7ee}.notice{background:#fff8e7;border-bottom:1px solid #f1dfb2;color:#654b12;padding:12px 0;font-size:13px}.notice strong{color:#4d390d}.section{padding:66px 0}.section.white{background:white}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}.kicker{color:var(--blue);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px}.section h2{font-size:clamp(27px,3vw,37px);line-height:1.15;letter-spacing:-1px;margin:7px 0 9px;color:var(--navy)}.sub{color:var(--muted);max-width:670px;margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}.card-icon{width:45px;height:45px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:22px;margin-bottom:15px}.card h3{margin:0 0 7px;color:var(--navy);font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.card a.link{display:inline-block;margin-top:15px;font-weight:750;font-size:13px}.scheme-tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.search{flex:1;min-width:220px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff}.filter{padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit;color:var(--ink)}.scheme-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.scheme{border:1px solid var(--line);background:#fff;border-radius:15px;padding:19px;display:flex;gap:14px}.scheme .round{flex:none;width:42px;height:42px;background:#e9f7f0;border-radius:12px;display:grid;place-items:center;font-size:20px}.scheme h3{margin:0 0 5px;font-size:16px;color:var(--navy)}.scheme p{margin:0;color:var(--muted);font-size:13px}.tag{display:inline-block;margin-top:9px;padding:3px 8px;border-radius:20px;background:#edf3ff;color:#2857a3;font-size:11px;font-weight:800}.disclaimer{font-size:12px;color:var(--muted);margin-top:16px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;counter-reset:step}.step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--blue);font-weight:900;font-size:13px;margin-bottom:14px}.step h3{font-size:16px;margin:0 0 7px;color:var(--navy)}.step p{font-size:13px;color:var(--muted);margin:0}.scam-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.message{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.msghead{background:#f0f4fa;padding:12px 17px;font-size:12px;font-weight:800;color:#58677d;display:flex;justify-content:space-between}.msgbody{padding:20px}.bubble{background:#f3f5f8;padding:15px;border-radius:13px;font-size:14px;color:#28364a}.flag{margin-top:13px;padding:11px 13px;border-radius:10px;background:#fff0f0;color:#a52b35;font-size:13px;font-weight:750}.safe{background:#edfaf3;color:#16734e}.quizbox{background:linear-gradient(135deg,#10243e,#1e4e88);color:white;border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.quizbox h3{font-size:22px;margin:0 0 6px}.quizbox p{margin:0;color:#d5e3f5;font-size:14px}.quizbox button{background:white;color:#17365e}.quiz{display:none;margin-top:16px;background:white;border:1px solid var(--line);border-radius:16px;padding:22px}.quiz.show{display:block}.option{display:block;width:100%;text-align:left;background:#f7f9fc;border:1px solid var(--line);padding:12px 14px;border-radius:10px;margin:9px 0;cursor:pointer;font:inherit}.option:hover{border-color:var(--blue)}.result{font-weight:800;margin-top:12px}.emergency{background:#fff;border:1px solid #f0c9cc;border-left:5px solid var(--red);border-radius:15px;padding:22px}.emergency h3{margin:0 0 7px;color:#9e2731}.emergency .number{font-size:30px;font-weight:900;color:#a52d36;letter-spacing:-1px}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.resource{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.resource b{display:block;color:var(--navy);margin-bottom:5px}.resource p{margin:0 0 10px;color:var(--muted);font-size:13px}.resource a{font-size:13px;font-weight:800}.footer{background:#0e2037;color:#d8e2f0;padding:38px 0 22px}.footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}.footer h3{color:white;margin:0 0 10px}.footer p,.footer a{color:#b8c7dc;font-size:13px}.footer a{display:block;margin:6px 0}.copyright{border-top:1px solid #ffffff20;margin-top:27px;padding-top:17px;color:#93a6bf;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}
-
-
-.scheme-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-.scheme-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:var(--shadow);min-width:0}
-.scheme-art{height:165px;background:#edf3fb;overflow:hidden}
-.scheme-art svg{display:block;width:100%;height:100%}
-.scheme-content{padding:18px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
-.scheme-content .tag{margin:0 0 9px}
-.scheme-content h3{font-size:17px;line-height:1.3;margin:0 0 8px;color:var(--navy)}
-.scheme-content p{font-size:13px;color:var(--muted);margin:0 0 14px}
-.scheme-link{margin-top:auto;font-size:13px;font-weight:800}
-@media(max-width:700px){.scheme-list{grid-template-columns:1fr}.scheme-art{height:180px}}
-
-/* Interactive Scam Lab */
-.lab-shell{background:linear-gradient(145deg,#0e2340,#173f70);border-radius:22px;padding:clamp(20px,4vw,34px);color:#fff;box-shadow:var(--shadow)}
-.lab-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
-.lab-top h3{font-size:25px;line-height:1.15;margin:5px 0 8px;letter-spacing:-.6px}
-.lab-top p{color:#d1e0f4;margin:0;max-width:650px;font-size:14px}
-.lab-chip{background:#ffffff18;border:1px solid #ffffff35;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:800;letter-spacing:.5px}
-.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.lab-panel{background:#fff;color:var(--ink);border-radius:16px;padding:20px}
-.lab-panel h4{font-size:17px;margin:0 0 6px;color:var(--navy)}
-.lab-panel .hint{font-size:12px;color:var(--muted);margin:0 0 13px}
-.lab-text{width:100%;min-height:135px;resize:vertical;border:1px solid #dce3ed;border-radius:11px;padding:13px;font:14px/1.5 inherit;color:var(--ink)}
-.lab-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
-.lab-btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:10px 13px;font-weight:800;cursor:pointer;font-size:13px}
-.lab-btn.light{background:#edf3ff;color:#2455a3;border:1px solid #d7e4ff}
-.lab-result{margin-top:14px;border-radius:12px;padding:14px;background:#f3f6fb;color:#24344c;display:none}
-.lab-result.show{display:block}
-.meter{height:9px;background:#e4eaf2;border-radius:30px;overflow:hidden;margin:10px 0}
-.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e3a32d,#d34d4d);transition:width .35s}
-.flag-list{padding-left:18px;margin:8px 0 0;font-size:13px}
-.flag-list li{margin:5px 0}
-.scenario-card{background:#f5f8fc;border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:12px}
-.scenario-card p{font-size:14px;margin:0 0 12px}
-.scenario-choice{width:100%;text-align:left;background:white;border:1px solid #dce4ef;padding:11px 12px;border-radius:10px;margin:5px 0;cursor:pointer;font:13px/1.4 inherit;color:var(--ink)}
-.scenario-choice:hover{border-color:var(--blue);background:#f6f9ff}
-.scenario-choice:disabled{cursor:default;opacity:.8}
-.scenario-feedback{font-size:13px;font-weight:750;margin-top:10px;min-height:20px}
-.lab-disclaimer{font-size:11px;color:#d1e0f4;margin:13px 0 0}
-.challenge-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.challenge{background:#ffffff12;border:1px solid #ffffff2b;border-radius:12px;padding:13px}
-.challenge b{display:block;font-size:20px}
-.challenge span{font-size:11px;color:#cbdcf0}
-.reveal-btn{border:1px solid #dce5f0;background:#fff;color:#2857a3;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer;margin-top:10px}
-.reveal-text{display:none;margin-top:9px;padding:10px;background:#fff5e5;color:#72500e;border-radius:9px;font-size:12px}
-.reveal-text.show{display:block}
-@media(max-width:700px){.lab-grid{grid-template-columns:1fr}.challenge-strip{grid-template-columns:1fr 1fr}}
-
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-card{max-width:500px}.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.resource-grid{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;background:white;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.scam-layout{grid-template-columns:1fr}}
-@media(max-width:540px){.hero{padding:55px 0}.hero p{font-size:16px}.stats{grid-template-columns:1fr 1fr}.cards,.scheme-list,.resource-grid{grid-template-columns:1fr}.section{padding:49px 0}.section-head{display:block}.steps{grid-template-columns:1fr 1fr}.quizbox{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr}.navin{height:64px}}
+:root {
+  --navy:#10243e;
+  --blue:#1d5ed8;
+  --light:#eaf2ff;
+  --ink:#182538;
+  --muted:#627086;
+  --line:#e5eaf1;
+  --bg:#f6f8fc;
+  --red:#c43b45;
+  --green:#16845b;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font:16px/1.6 Arial, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+a {color:var(--blue);text-decoration:none}
+.wrap {width:min(1100px,92%);margin:auto}
+.topbar {
+  background:var(--navy);
+  color:white;
+  padding:9px 0;
+  font-size:13px;
+}
+.nav {
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid var(--line);
+}
+.navin {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:70px;
+}
+.brand {
+  font-size:22px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.navlinks {
+  display:flex;
+  gap:22px;
+  align-items:center;
+}
+.navlinks a {color:var(--ink);font-weight:bold;font-size:14px}
+.menu {
+  display:none;
+  padding:9px 12px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+.hero {
+  background:linear-gradient(120deg,#10243e,#1d508d);
+  color:white;
+  padding:75px 0;
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:35px;
+  align-items:center;
+}
+.hero h1 {
+  font-size:clamp(36px,5vw,58px);
+  line-height:1.1;
+  margin:18px 0;
+}
+.hero p {color:#d8e5f7;font-size:18px}
+.hero-card {
+  background:#ffffff18;
+  border:1px solid #ffffff40;
+  border-radius:20px;
+  padding:25px;
+}
+.hero-card .shield {font-size:55px}
+.btn {
+  display:inline-block;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+  margin:6px 5px 6px 0;
+}
+.primary {background:white;color:var(--navy)}
+.secondary {background:#ffffff20;color:white;border:1px solid #ffffff60}
+.notice {
+  background:#fff5dc;
+  padding:13px 0;
+  font-size:14px;
+}
+.section {padding:60px 0}
+.white {background:white}
+.kicker {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+h2 {font-size:34px;color:var(--navy);margin:8px 0}
+.sub {color:var(--muted);max-width:700px}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.step,.card,.message,.resource {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+}
+.step h3,.card h3 {color:var(--navy);margin-top:0}
+.step p,.card p,.resource p {
+  color:var(--muted);
+  font-size:14px;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+.card-icon {font-size:30px}
+.scam-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.message {padding:0;overflow:hidden}
+.msghead {
+  background:#edf2f8;
+  padding:12px 16px;
+  font-size:12px;
+  font-weight:bold;
+}
+.msgbody {padding:18px}
+.bubble {
+  background:#f2f4f8;
+  border-radius:12px;
+  padding:15px;
+  font-size:14px;
+}
+.flag {
+  margin-top:12px;
+  background:#fff0f0;
+  color:#a52b35;
+  padding:11px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:bold;
+}
+.quizbox,.lab-shell {
+  background:linear-gradient(135deg,#10243e,#1e4e88);
+  color:white;
+  border-radius:18px;
+  padding:25px;
+  margin-top:25px;
+}
+.quizbox p,.lab-shell p {color:#d5e3f5}
+.quiz {
+  display:none;
+  background:white;
+  color:var(--ink);
+  padding:20px;
+  border-radius:14px;
+  margin-top:15px;
+}
+.quiz.show {display:block}
+.option,.scenario-choice {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:12px;
+  margin:9px 0;
+  background:#f5f7fb;
+  border:1px solid var(--line);
+  border-radius:9px;
+  cursor:pointer;
+  font-size:14px;
+}
+.result {font-weight:bold;margin-top:12px}
+.lab-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.lab-panel {
+  background:white;
+  color:var(--ink);
+  padding:20px;
+  border-radius:14px;
+}
+.lab-panel h3 {color:var(--navy);margin-top:0}
+.lab-text {
+  width:100%;
+  min-height:130px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  font:14px Arial,sans-serif;
+}
+.lab-btn {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px 5px 0 0;
+}
+.lab-btn.light {background:var(--light);color:var(--blue)}
+.lab-result {
+  display:none;
+  background:#f1f5fa;
+  color:var(--ink);
+  padding:14px;
+  border-radius:10px;
+  margin-top:12px;
+}
+.lab-result.show {display:block}
+.scenario-card {
+  background:#f5f7fb;
+  padding:15px;
+  border-radius:10px;
+  margin-top:12px;
+}
+.scenario-feedback {font-weight:bold;margin-top:10px}
+.challenge-strip {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:15px;
+}
+.challenge {
+  background:#ffffff18;
+  padding:13px;
+  border-radius:10px;
+}
+.challenge b {display:block;font-size:20px}
+.emergency {
+  background:white;
+  border-left:5px solid var(--red);
+  padding:22px;
+  border-radius:12px;
+}
+.emergency h3 {color:#a52b35}
+.number {font-size:32px;font-weight:bold;color:var(--red)}
+.resource-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.resource b {color:var(--navy)}
+.footer {
+  background:#0e2037;
+  color:white;
+  padding:35px 0;
+}
+.footer p,.footer a {color:#c4d1e3;font-size:13px}
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:25px;
+}
+.footer a {display:block;margin:7px 0}
+.copyright {
+  border-top:1px solid #ffffff30;
+  padding-top:15px;
+  margin-top:25px;
+  font-size:12px;
+  color:#9eb0c8;
+}
+@media(max-width:800px) {
+  .hero-grid,.lab-grid {grid-template-columns:1fr}
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .navlinks {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    background:white;
+    padding:20px;
+    flex-direction:column;
+  }
+  .navlinks.open {display:flex}
+  .menu {display:block}
+}
+@media(max-width:550px) {
+  .steps,.cards,.scam-layout,.resource-grid,.footer-grid {
+    grid-template-columns:1fr;
+  }
+  .hero {padding:45px 0}
+  .section {padding:42px 0}
+  h2 {font-size:28px}
+  .challenge-strip {grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
-<div class="topbar"><div class="wrap"><span>🇮🇳 Public awareness initiative • India</span><span>Learn. Verify. Protect.</span></div></div>
-<nav class="nav"><div class="wrap navin">
-<a class="brand" href="#home"><span class="logo">J</span> JanSetu</a>
-<button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
-<div class="navlinks" id="navLinks">
-<a href="#schemes">Government schemes</a><a href="#prevent">Prevent scams</a><a href="#examples">Scam examples</a><a href="#scamlab">Scam Lab</a><a href="#report">Get help</a><a class="pill" href="#resources">Official resources ↗</a>
-</div></div></nav>
-<header class="hero" id="home"><div class="wrap hero-grid">
-<div><span class="eyebrow">🛡️ Awareness is your first defence</span><h1>Know your rights.<br>Spot the scams.</h1><p>A simple guide for everyone in India to discover government scheme information, recognise suspicious messages and take the right steps if online fraud happens.</p>
-<div class="actions"><a class="btn primary" href="#schemes">Explore schemes →</a><a class="btn secondary" href="#prevent">Learn cyber safety</a></div>
-<div class="stats"><div class="stat"><b>Verify</b><span>Before you trust</span></div><div class="stat"><b>Pause</b><span>Before you click</span></div><div class="stat"><b>Report</b><span>When something goes wrong</span></div></div></div>
-<div class="hero-card"><div class="shield">🛡️</div><h3>Your digital safety matters</h3><p>Scam messages often create urgency, promise rewards or ask for sensitive information. A few careful checks can help you avoid trouble.</p></div>
-</div></header>
-<div class="notice"><div class="wrap">⚠️ <strong>Important:</strong> JanSetu is an educational awareness project, not a government website. Always verify scheme details on official government portals.</div></div>
+
+<div class="topbar">
+  <div class="wrap">🇮🇳 JanSetu Cyber Safety Awareness • Learn. Verify. Protect.</div>
+</div>
+
+<nav class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#home">🛡️ JanSetu</a>
+    <button class="menu" id="menuBtn">☰</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#prevent">Prevent Scams</a>
+      <a href="#examples">Scam Examples</a>
+      <a href="#scamlab">Scam Lab</a>
+      <a href="#report">Get Help</a>
+      <a href="#resources">Official Resources</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Know your rights.<br>Spot the scams.</h1>
+      <p>
+        Learn how to stay safe online, recognise suspicious messages,
+        protect your personal information and report online fraud.
+      </p>
+      <a class="btn primary" href="#prevent">Learn Cyber Safety →</a>
+      <a class="btn secondary" href="#scamlab">Try the Scam Lab</a>
+    </div>
+    <div class="hero-card">
+      <div class="shield">🛡️</div>
+      <h2 style="color:white">Your digital safety matters</h2>
+      <p>
+        Scammers may create urgency, promise rewards or ask for
+        sensitive information. Learn to recognise the warning signs.
+      </p>
+    </div>
+  </div>
+</header>
+
+<div class="notice">
+  <div class="wrap">
+    🛡️ <b>Stay alert:</b> Never share your OTP, PIN or password with anyone.
+  </div>
+</div>
+
 <main>
-<section class="section" id="schemes"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Government schemes</div><h2>Find information. Verify before applying.</h2><p class="sub">Government programmes can support education, healthcare, livelihoods, housing and more. Eligibility and application rules differ, so use official sources for the latest details.</p></div></div>
-<div class="scheme-tools"><input class="search" id="schemeSearch" placeholder="Search by scheme name, benefit or category…" aria-label="Search schemes by name, benefit or category"><select class="filter" id="schemeFilter"><option value="all">All categories</option><option value="education">Education</option><option value="health">Health</option><option value="farmers">Farmers</option><option value="housing">Housing</option><option value="women">Women & families</option><option value="finance">Banking & finance</option><option value="nutrition">Nutrition</option><option value="skills">Skills & livelihoods</option></select></div>
-<div class="scheme-list" id="schemeList">
-<article class="scheme-card" data-category="farmers">
- <div class="scheme-art">
-  <svg viewBox="0 0 600 250" role="img" aria-label="Illustration of a farmer in a green field"><rect width="600" height="250" rx="16" fill="#e7f4e8"/><circle cx="500" cy="54" r="28" fill="#f6c85f"/><path d="M0 168 Q120 105 250 168 T600 155 V250 H0Z" fill="#9acb83"/><path d="M0 205 Q130 150 260 204 T600 195 V250 H0Z" fill="#5b9b62"/><path d="M80 220 Q160 175 240 220 M270 230 Q350 170 430 230" fill="none" stroke="#d7edb5" stroke-width="7"/><circle cx="300" cy="93" r="26" fill="#a96e48"/><path d="M274 90 Q300 42 326 90Z" fill="#d9a441"/><path d="M270 126 Q300 110 330 126 L350 190 H250Z" fill="#397b56"/><path d="M292 150 L265 195 M308 150 L335 195" stroke="#a96e48" stroke-width="12" stroke-linecap="round"/><path d="M366 178 Q390 130 412 178 M388 178 Q410 120 432 178" fill="none" stroke="#347d4d" stroke-width="8" stroke-linecap="round"/></svg>
- </div><div class="scheme-content"><span class="tag">Farmers</span><h3>Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)</h3><p>Provides eligible landholding farmer families income support of ₹6,000 per year in three equal instalments, subject to scheme rules and exclusions.</p><a class="scheme-link" href="https://pmkisan.gov.in/" target="_blank" rel="noopener">Official PM-KISAN portal ↗</a></div>
-</article>
-<article class="scheme-card" data-category="health">
- <div class="scheme-art">
-  <svg viewBox="0 0 600 250" role="img" aria-label="Illustration of healthcare workers and a medical cross"><rect width="600" height="250" rx="16" fill="#e8f3ff"/><circle cx="490" cy="55" r="34" fill="#c7e4ff"/><rect x="245" y="55" width="115" height="150" rx="15" fill="#fff" stroke="#8bb9e8" stroke-width="5"/><path d="M302 88 V150 M272 119 H332" stroke="#2582d5" stroke-width="17" stroke-linecap="round"/><circle cx="165" cy="94" r="28" fill="#b97855"/><path d="M132 90 Q165 38 198 90Z" fill="#263c59"/><path d="M125 132 Q165 112 205 132 L220 218 H110Z" fill="#3c91c9"/><path d="M148 145 L165 168 L182 145" fill="#fff"/><circle cx="435" cy="102" r="25" fill="#9d6549"/><path d="M408 100 Q435 57 462 100Z" fill="#293d55"/><path d="M397 140 Q435 120 473 140 L485 215 H385Z" fill="#50a887"/><path d="M425 145 V190 M445 145 V190" stroke="#fff" stroke-width="5"/></svg>
- </div><div class="scheme-content"><span class="tag">Health</span><h3>Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)</h3><p>Offers eligible families health cover for specified hospital care at empanelled hospitals. Check current eligibility and benefits through official channels.</p><a class="scheme-link" href="https://pmjay.gov.in/" target="_blank" rel="noopener">Official PM-JAY portal ↗</a></div>
-</article>
-<article class="scheme-card" data-category="housing">
- <div class="scheme-art">
-  <svg viewBox="0 0 600 250" role="img" aria-label="Illustration of a family home"><rect width="600" height="250" rx="16" fill="#fff1df"/><circle cx="500" cy="55" r="30" fill="#ffd17b"/><path d="M120 125 L300 35 L480 125" fill="#d17a54" stroke="#a6533a" stroke-width="9" stroke-linejoin="round"/><rect x="155" y="120" width="290" height="105" rx="5" fill="#f8d6ad"/><rect x="270" y="155" width="65" height="70" rx="5" fill="#8a6048"/><rect x="185" y="145" width="55" height="48" fill="#9fd2e8"/><rect x="370" y="145" width="55" height="48" fill="#9fd2e8"/><path d="M0 226 H600" stroke="#77aa72" stroke-width="18"/><circle cx="90" cy="176" r="25" fill="#70a66c"/><rect x="84" y="176" width="12" height="50" fill="#926344"/></svg>
- </div><div class="scheme-content"><span class="tag">Housing</span><h3>Pradhan Mantri Awas Yojana – Urban 2.0 (PMAY-U 2.0)</h3><p>Supports eligible urban families in constructing, purchasing or renting affordable homes through the scheme's approved components.</p><a class="scheme-link" href="https://pmay-urban.gov.in/" target="_blank" rel="noopener">Official PMAY-U portal ↗</a></div>
-</article>
-<article class="scheme-card" data-category="women">
- <div class="scheme-art">
-  <svg viewBox="0 0 600 250" role="img" aria-label="Illustration of a woman using a clean cooking gas stove"><rect width="600" height="250" rx="16" fill="#fff0e7"/><rect x="90" y="52" width="110" height="165" rx="24" fill="#4f8fca"/><rect x="118" y="34" width="54" height="28" rx="7" fill="#3975a9"/><path d="M117 83 H173" stroke="#dceeff" stroke-width="8"/><circle cx="330" cy="93" r="30" fill="#a96e50"/><path d="M300 89 Q330 43 360 89Z" fill="#263d59"/><path d="M288 132 Q330 112 372 132 L390 215 H270Z" fill="#d86d55"/><rect x="405" y="153" width="110" height="18" rx="7" fill="#596c7e"/><path d="M420 151 Q460 95 500 151" fill="none" stroke="#596c7e" stroke-width="10"/><path d="M455 135 Q430 110 455 88 Q480 110 455 135" fill="#f2a63a"/></svg>
- </div><div class="scheme-content"><span class="tag">Women & families</span><h3>Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)</h3><p>Provides deposit-free LPG connections to eligible adult women from poor households, according to the scheme's eligibility conditions.</p><a class="scheme-link" href="https://www.pmuy.gov.in/" target="_blank" rel="noopener">Official Ujjwala portal ↗</a></div>
-</article>
-<article class="scheme-card" data-category="finance">
- <div class="scheme-art">
-  <svg viewBox="0 0 600 250" role="img" aria-label="Illustration of a bank building and savings"><rect width="600" height="250" rx="16" fill="#e9f5f2"/><path d="M110 105 L300 30 L490 105Z" fill="#378d78"/><rect x="130" y="108" width="340" height="18" fill="#26715f"/><g fill="#fff"><rect x="155" y="128" width="35" height="85"/><rect x="235" y="128" width="35" height="85"/><rect x="315" y="128" width="35" height="85"/><rect x="395" y="128" width="35" height="85"/></g><rect x="120" y="213" width="360" height="16" rx="5" fill="#26715f"/><circle cx="300" cy="90" r="22" fill="#f6cb69"/><path d="M300 75 V105 M289 84 H311 M289 96 H311" stroke="#855f1d" stroke-width="5" stroke-linecap="round"/></svg>
- </div><div class="scheme-content"><span class="tag">Banking & finance</span><h3>Pradhan Mantri Jan-Dhan Yojana (PMJDY)</h3><p>Promotes financial inclusion by helping people access basic bank accounts and related financial services. Account conditions and linked benefits have specific rules.</p><a class="scheme-link" href="https://www.pmjdy.gov.in/" target="_blank" rel="noopener">Official Jan-Dhan portal ↗</a></div>
-</article>
-<article class="scheme-card" data-category="education">
- <div class="scheme-art">
-  <svg viewBox="0 0 600 250" role="img" aria-label="Illustration of students reading books"><rect width="600" height="250" rx="16" fill="#f0edff"/><circle cx="300" cy="105" r="54" fill="#d7cafa"/><path d="M180 185 Q240 145 300 185 Q360 145 420 185 V220 Q360 180 300 220 Q240 180 180 220Z" fill="#fff" stroke="#8978c8" stroke-width="5"/><path d="M300 185 V220" stroke="#8978c8" stroke-width="4"/><circle cx="245" cy="82" r="22" fill="#a96e50"/><circle cx="355" cy="82" r="22" fill="#8c5c43"/><path d="M221 112 Q245 98 269 112 L280 170 H210Z" fill="#4b91c8"/><path d="M331 112 Q355 98 379 112 L390 170 H320Z" fill="#e08c57"/><path d="M229 70 Q245 42 262 70 M339 70 Q355 42 372 70" fill="#293d59"/></svg>
- </div><div class="scheme-content"><span class="tag">Education</span><h3>National Scholarship Portal (NSP)</h3><p>A central platform where students can find and apply for participating central and state scholarship schemes, subject to each scheme's eligibility and dates.</p><a class="scheme-link" href="https://scholarships.gov.in/" target="_blank" rel="noopener">Official Scholarship Portal ↗</a></div>
-</article>
-<article class="scheme-card" data-category="nutrition">
- <div class="scheme-art">
-  <svg viewBox="0 0 600 250" role="img" aria-label="Illustration of a healthy school meal"><rect width="600" height="250" rx="16" fill="#fff7df"/><circle cx="300" cy="135" r="82" fill="#fff" stroke="#d9cba1" stroke-width="9"/><circle cx="300" cy="135" r="61" fill="#f2d69a"/><circle cx="270" cy="118" r="18" fill="#75a95b"/><circle cx="325" cy="112" r="16" fill="#d96e4c"/><circle cx="306" cy="157" r="20" fill="#e9b34f"/><path d="M190 35 V95 M174 35 V62 M206 35 V62 M410 35 V95 M395 35 V95" stroke="#8a9c7b" stroke-width="8" stroke-linecap="round"/><path d="M405 35 Q435 55 410 80" fill="none" stroke="#8a9c7b" stroke-width="8"/></svg>
- </div><div class="scheme-content"><span class="tag">Nutrition</span><h3>PM POSHAN (Pradhan Mantri Poshan Shakti Nirman)</h3><p>Supports nutritional meals for eligible children in government and government-aided schools, helping improve nutrition and school participation.</p><a class="scheme-link" href="https://pmposhan.education.gov.in/" target="_blank" rel="noopener">Official PM POSHAN portal ↗</a></div>
-</article>
-<article class="scheme-card" data-category="skills">
- <div class="scheme-art">
-  <svg viewBox="0 0 600 250" role="img" aria-label="Illustration of an artisan working with tools"><rect width="600" height="250" rx="16" fill="#eaf3ff"/><rect x="100" y="172" width="400" height="35" rx="7" fill="#a66c46"/><circle cx="290" cy="83" r="29" fill="#a96f50"/><path d="M260 81 Q290 38 320 81Z" fill="#263c59"/><path d="M245 124 Q290 103 335 124 L355 174 H225Z" fill="#3678b6"/><path d="M360 118 L420 65" stroke="#68798c" stroke-width="14" stroke-linecap="round"/><path d="M405 54 L445 94" stroke="#c58b4d" stroke-width="20" stroke-linecap="round"/><rect x="150" y="145" width="60" height="25" rx="5" fill="#d6a15f"/><path d="M150 145 L180 115 L210 145" fill="#d6a15f"/></svg>
- </div><div class="scheme-content"><span class="tag">Skills & livelihoods</span><h3>PM Vishwakarma</h3><p>Supports eligible traditional artisans and craftspeople through recognition, skill training, toolkit support, credit and market-linkage assistance under scheme rules.</p><a class="scheme-link" href="https://pmvishwakarma.gov.in/" target="_blank" rel="noopener">Official PM Vishwakarma portal ↗</a></div>
-</article>
-</div>
-<p class="disclaimer">This is a selected directory, not a complete list. Eligibility, benefits, documents, deadlines and availability can change. Check the official portal before applying; never pay an unknown person who promises guaranteed approval.</p>
-</div></section>
-<section class="section white" id="prevent"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Prevent online fraud</div><h2>Pause. Check. Then act.</h2><p class="sub">Use these simple habits when you receive an unexpected call, SMS, email, WhatsApp message or link.</p></div></div>
-<div class="steps">
-<div class="step"><h3>Do not rush</h3><p>Scammers may claim your account will be blocked or a prize will expire. Take time to verify the claim.</p></div>
-<div class="step"><h3>Check the sender</h3><p>Look carefully at the full email address, phone number and website domain. A familiar logo is not proof.</p></div>
-<div class="step"><h3>Protect private details</h3><p>Never share OTPs, PINs, passwords or full banking details with callers or through suspicious links.</p></div>
-<div class="step"><h3>Use official channels</h3><p>Open the official app or type the verified website address yourself. Do not use links in unexpected messages.</p></div>
-</div>
-<div style="height:24px"></div>
-<div class="cards">
-<div class="card"><div class="card-icon">🔐</div><h3>Secure your accounts</h3><p>Use strong, unique passwords and enable two-factor authentication wherever available.</p></div>
-<div class="card"><div class="card-icon">📲</div><h3>Keep devices updated</h3><p>Install updates from trusted sources. Avoid unknown apps and files sent by strangers.</p></div>
-<div class="card"><div class="card-icon">👨‍👩‍👧</div><h3>Talk before paying</h3><p>Check unusual payment requests with a trusted person, especially if someone demands secrecy.</p></div>
-</div></div></section>
-<section class="section" id="examples"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Learn to recognise warning signs</div><h2>Examples of suspicious messages</h2><p class="sub">These are fictional examples created for awareness. Do not click links or contact details shown in suspicious messages.</p></div></div>
-<div class="scam-layout">
-<div class="message"><div class="msghead"><span>EXAMPLE 01 • SMS</span><span>⚠️ Suspicious</span></div><div class="msgbody"><div class="bubble">URGENT! Your bank account will be blocked today. Update your KYC immediately using this link or your services will stop.</div><div class="flag">🚩 Warning signs: urgent threat, unexpected link and request to update sensitive information.</div></div></div>
-<div class="message"><div class="msghead"><span>EXAMPLE 02 • WHATSAPP</span><span>⚠️ Suspicious</span></div><div class="msgbody"><div class="bubble">Congratulations! You have been selected for a government cash reward. Pay a small processing fee now to receive your money.</div><div class="flag">🚩 Warning signs: unexpected reward and demand for advance payment.</div></div></div>
-<div class="message"><div class="msghead"><span>EXAMPLE 03 • EMAIL</span><span>⚠️ Suspicious</span></div><div class="msgbody"><div class="bubble">Your parcel is on hold. Pay a delivery charge immediately through this link or your parcel will be returned.</div><div class="flag">🚩 Warning signs: pressure to pay and a link in an unexpected message.</div></div></div>
-<div class="message"><div class="msghead"><span>EXAMPLE 04 • PHONE CALL</span><span>⚠️ Suspicious</span></div><div class="msgbody"><div class="bubble">I am calling from customer support. Tell me the OTP you just received so I can cancel the suspicious transaction.</div><div class="flag">🚩 Warning signs: a request for an OTP. Never share it with anyone.</div></div></div>
-</div>
-<p class="disclaimer">A message can be fraudulent even if it uses your name, correct personal details, a familiar logo or a convincing sender name.</p>
-<div style="height:26px"></div>
-<div class="quizbox"><div><h3>Can you spot a scam?</h3><p>Try a quick awareness question and see whether you can identify the safest response.</p></div><button class="btn" id="quizStart">Take the mini quiz →</button></div>
-<div class="quiz" id="quiz"><b id="question">You receive a message asking for your OTP to stop a bank transaction. What should you do?</b><button class="option" data-correct="false">Share the OTP because the caller says it is urgent.</button><button class="option" data-correct="true">Do not share it. Contact your bank through its official channel.</button><button class="option" data-correct="false">Forward the message to friends and ask them to try it.</button><div class="result" id="quizResult" aria-live="polite"></div><button class="btn primary" id="quizAgain" style="display:none;margin-top:10px">Try again</button></div>
-</div></section>
 
-<section class="section" id="scamlab"><div class="wrap">
-<div class="section-head"><div><div class="kicker">A hands-on cyber safety experience</div><h2>Welcome to the Scam Lab</h2><p class="sub">Don't just read about scams. Practise spotting them, test your decisions and learn the clues scammers leave behind.</p></div></div>
-<div class="lab-shell">
- <div class="lab-top"><div><span class="lab-chip">🧪 INTERACTIVE LEARNING ZONE</span><h3>Become a Message Detective</h3><p>Try the message scanner with a suspicious message you received or use one of our safe demo examples. Your text is analysed in this browser only; it is not uploaded anywhere.</p></div><span class="lab-chip">🔒 PRIVATE DEMO</span></div>
- <div class="lab-grid">
-  <div class="lab-panel">
-   <h4>🔎 1. Check a message</h4><p class="hint">Paste message text below. Never paste OTPs, passwords, bank details or other private information.</p>
-   <textarea class="lab-text" id="messageInput" placeholder="Example: URGENT! Your account will be blocked. Share your OTP now to keep it active..."></textarea>
-   <div class="lab-actions"><button class="lab-btn" id="scanMessage">Scan for warning signs</button><button class="lab-btn light" id="loadDemo">Try a demo message</button><button class="lab-btn light" id="clearMessage">Clear</button></div>
-   <div class="lab-result" id="scanResult" aria-live="polite"></div>
-  </div>
-  <div class="lab-panel">
-   <h4>🎯 2. Make the safe choice</h4><p class="hint">A quick decision challenge. Choose what you would do in this situation.</p>
-   <div class="scenario-card"><span class="tag">SCENARIO 01 / 03</span><p id="scenarioText" style="margin-top:10px"><b>A caller says they are from your bank and asks for the OTP to cancel a payment you did not make.</b></p><div id="scenarioChoices"></div><div class="scenario-feedback" id="scenarioFeedback" aria-live="polite"></div><div class="lab-actions"><button class="lab-btn light" id="nextScenario" style="display:none">Next situation →</button></div></div>
-  </div>
- </div>
- <div class="challenge-strip"><div class="challenge"><b id="labScore">0 / 3</b><span>Safe decisions</span></div><div class="challenge"><b id="labLevel">Rookie</b><span>Your detective level</span></div><div class="challenge"><b id="labProgress">0%</b><span>Challenge completed</span></div></div>
- <p class="lab-disclaimer">Important: This scanner is a learning aid, not a real fraud detector. It looks for common warning words and patterns; it cannot prove whether a message is genuine or fake. Verify independently using official channels.</p>
-</div>
-<div style="height:22px"></div>
-<div class="cards">
- <div class="card"><div class="card-icon">🕵️</div><h3>Urgency trap</h3><p>Scammers may pressure you to act immediately so you do not stop to verify their story.</p><button class="reveal-btn" data-reveal="reveal1">Reveal the clue</button><div class="reveal-text" id="reveal1">Words like “right now”, “final warning” and “account blocked today” are pressure tactics. Pause and contact the organisation independently.</div></div>
- <div class="card"><div class="card-icon">🎁</div><h3>Too-good-to-be-true bait</h3><p>Unexpected prizes, refunds or benefits may be used to make you click or pay.</p><button class="reveal-btn" data-reveal="reveal2">Reveal the clue</button><div class="reveal-text" id="reveal2">An unexpected reward that asks for a fee or sensitive information is a warning sign. Check the offer on the official website.</div></div>
- <div class="card"><div class="card-icon">🔗</div><h3>Lookalike links</h3><p>A link can look familiar while leading to a completely different website.</p><button class="reveal-btn" data-reveal="reveal3">Reveal the clue</button><div class="reveal-text" id="reveal3">Check the full domain carefully. Do not sign in through links sent by strangers; open the official app or type the known address yourself.</div></div>
-</div>
-</div></section>
+<section class="section white" id="prevent">
+<div class="wrap">
+  <div class="kicker">Prevent online fraud</div>
+  <h2>Pause. Check. Then act.</h2>
+  <p class="sub">
+    Follow these simple habits when you receive an unexpected call,
+    SMS, email, WhatsApp message or link.
+  </p>
 
-<section class="section white" id="report"><div class="wrap">
-<div class="section-head"><div><div class="kicker">If you think you have been scammed</div><h2>Act quickly. Keep records. Report it.</h2><p class="sub">If money or sensitive information may be at risk, take these steps as soon as possible.</p></div></div>
-<div class="cards">
-<div class="card"><div class="card-icon">📞</div><h3>Contact your bank</h3><p>For a financial transaction you did not authorise, contact your bank or payment provider using its official app or verified phone number. Ask about securing the account and disputing the transaction.</p></div>
-<div class="card"><div class="card-icon">🧾</div><h3>Save the evidence</h3><p>Keep transaction IDs, dates, messages, phone numbers, emails and screenshots. Do not delete relevant records.</p></div>
-<div class="card"><div class="card-icon">🛡️</div><h3>Report the incident</h3><p>Report cybercrime through the official National Cyber Crime Reporting Portal. Follow the instructions provided by the authorities.</p></div>
+  <div class="steps">
+    <div class="step">
+      <h3>1. Do not rush</h3>
+      <p>Scammers may claim your account will be blocked or a prize will expire. Take time to verify the claim.</p>
+    </div>
+    <div class="step">
+      <h3>2. Check the sender</h3>
+      <p>Look carefully at the email address, phone number and website domain. A familiar logo is not proof.</p>
+    </div>
+    <div class="step">
+      <h3>3. Protect private details</h3>
+      <p>Never share OTPs, PINs, passwords or banking details through suspicious links or calls.</p>
+    </div>
+    <div class="step">
+      <h3>4. Use official channels</h3>
+      <p>Open the official app or type the verified website address yourself. Avoid unexpected links.</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <h3>Secure your accounts</h3>
+      <p>Use strong, unique passwords and enable two-factor authentication wherever available.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📲</div>
+      <h3>Keep devices updated</h3>
+      <p>Install updates from trusted sources. Avoid unknown apps and files sent by strangers.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">👨‍👩‍👧</div>
+      <h3>Talk before paying</h3>
+      <p>Check unusual payment requests with a trusted person, especially if someone demands secrecy.</p>
+    </div>
+  </div>
 </div>
-<div style="height:18px"></div>
-<div class="emergency"><h3>Financial cyber fraud helpline</h3><div class="number">1930</div><p>Call 1930 promptly to report financial cyber fraud in India. You should also complete the complaint process on the official portal as instructed.</p><a class="btn primary" style="background:#a52d36;color:white" href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener">Report on cybercrime.gov.in ↗</a></div>
-<p class="disclaimer">If you are in immediate physical danger, contact local emergency services. Never pay someone who claims they can recover your money for an upfront fee. Be cautious of follow-up recovery scams.</p>
-</div></section>
-<section class="section" id="resources"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Trusted links</div><h2>Go straight to official sources</h2><p class="sub">Use these government websites to verify information and access services. Check that the web address is correct before entering personal details.</p></div></div>
-<div class="resource-grid">
-<div class="resource"><b>myScheme</b><p>Search government schemes and explore eligibility information.</p><a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">myscheme.gov.in ↗</a></div>
-<div class="resource"><b>National Portal of India</b><p>Government information, services and official links.</p><a href="https://www.india.gov.in/" target="_blank" rel="noopener">india.gov.in ↗</a></div>
-<div class="resource"><b>Cyber Crime Reporting</b><p>Report cybercrime and access official reporting information.</p><a href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in ↗</a></div>
-<div class="resource"><b>RBI</b><p>Read financial education and safe banking guidance.</p><a href="https://www.rbi.org.in/" target="_blank" rel="noopener">rbi.org.in ↗</a></div>
-<div class="resource"><b>Digital India</b><p>Learn about digital services and government initiatives.</p><a href="https://www.digitalindia.gov.in/" target="_blank" rel="noopener">digitalindia.gov.in ↗</a></div>
-<div class="resource"><b>Sanchar Saathi</b><p>Access telecom-related citizen services and safety tools.</p><a href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener">sancharsaathi.gov.in ↗</a></div>
+</section>
+
+<section class="section" id="examples">
+<div class="wrap">
+  <div class="kicker">Learn to recognise warning signs</div>
+  <h2>Examples of suspicious messages</h2>
+  <p class="sub">
+    These are fictional examples created for awareness.
+    Never click links or contact details in suspicious messages.
+  </p>
+
+  <div class="scam-layout">
+    <div class="message">
+      <div class="msghead">EXAMPLE 01 • SMS</div>
+      <div class="msgbody">
+        <div class="bubble">URGENT! Your bank account will be blocked today. Update your KYC immediately using this link.</div>
+        <div class="flag">🚩 Warning signs: urgent threat, unexpected link and request for sensitive information.</div>
+      </div>
+    </div>
+
+    <div class="message">
+      <div class="msghead">EXAMPLE 02 • WHATSAPP</div>
+      <div class="msgbody">
+        <div class="bubble">Congratulations! You have won a cash reward. Pay a processing fee now to receive your money.</div>
+        <div class="flag">🚩 Warning signs: unexpected reward and demand for advance payment.</div>
+      </div>
+    </div>
+
+    <div class="message">
+      <div class="msghead">EXAMPLE 03 • EMAIL</div>
+      <div class="msgbody">
+        <div class="bubble">Your parcel is on hold. Pay a delivery charge immediately through this link.</div>
+        <div class="flag">🚩 Warning signs: pressure to pay and an unexpected link.</div>
+      </div>
+    </div>
+
+    <div class="message">
+      <div class="msghead">EXAMPLE 04 • PHONE CALL</div>
+      <div class="msgbody">
+        <div class="bubble">I am calling from customer support. Tell me the OTP you received so I can cancel a suspicious transaction.</div>
+        <div class="flag">🚩 Warning signs: a request for an OTP. Never share it.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quizbox">
+    <h3>Can you spot a scam?</h3>
+    <p>Try a quick awareness question and identify the safest response.</p>
+    <button class="btn primary" id="quizStart">Take the Mini Quiz →</button>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <b>You receive a message asking for your OTP to stop a bank transaction. What should you do?</b>
+    <button class="option" data-correct="false">Share the OTP because the caller says it is urgent.</button>
+    <button class="option" data-correct="true">Do not share it. Contact your bank through its official channel.</button>
+    <button class="option" data-correct="false">Forward the message to friends.</button>
+    <div class="result" id="quizResult"></div>
+    <button class="btn" id="quizAgain" style="display:none">Try Again</button>
+  </div>
 </div>
-</div></section>
+</section>
+
+<section class="section white" id="scamlab">
+<div class="wrap">
+  <div class="kicker">Interactive cyber safety experience</div>
+  <h2>Welcome to the Scam Lab</h2>
+  <p class="sub">
+    Practise spotting suspicious messages and learn the clues
+    scammers may leave behind.
+  </p>
+
+  <div class="lab-shell">
+    <h2 style="color:white">🔎 Message Scanner</h2>
+    <p>Paste a suspicious message below. The scanner checks for common warning signs. It does not prove whether a message is genuine.</p>
+
+    <div class="lab-grid">
+      <div class="lab-panel">
+        <h3>Enter a message</h3>
+        <textarea class="lab-text" id="messageInput" placeholder="Paste a message here..."></textarea>
+        <button class="lab-btn" id="scanMessage">Scan Message</button>
+        <button class="lab-btn light" id="loadDemo">Load Demo</button>
+        <button class="lab-btn light" id="clearMessage">Clear</button>
+        <div class="lab-result" id="scanResult"></div>
+      </div>
+
+      <div class="lab-panel">
+        <h3>What should you look for?</h3>
+        <ul>
+          <li>Urgent threats or pressure</li>
+          <li>Requests for OTPs or passwords</li>
+          <li>Unexpected links</li>
+          <li>Requests for advance payments</li>
+          <li>Unexpected prizes or rewards</li>
+        </ul>
+        <p><b>Remember:</b> A message can still be fraudulent even if the scanner finds no warning words.</p>
+      </div>
+    </div>
+
+    <h2 style="color:white;margin-top:30px">🎯 Scam Decision Challenge</h2>
+    <p>Choose the safest response in each situation.</p>
+
+    <div class="lab-panel">
+      <div class="challenge-strip">
+        <div class="challenge"><b id="labScore">0 / 0</b>Score</div>
+        <div class="challenge"><b id="labProgress">0%</b>Completed</div>
+        <div class="challenge"><b id="labLevel">Rookie</b>Level</div>
+      </div>
+
+      <div class="scenario-card">
+        <p id="scenarioText"></p>
+        <div id="scenarioChoices"></div>
+        <div class="scenario-feedback" id="scenarioFeedback"></div>
+        <button class="lab-btn" id="nextScenario" style="display:none">Next Situation →</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section" id="report">
+<div class="wrap">
+  <div class="kicker">Need help?</div>
+  <h2>What to do if you encounter cyber fraud</h2>
+  <p class="sub">Act promptly and use official channels if you suspect online fraud.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🏦</div>
+      <h3>Contact your bank</h3>
+      <p>If money is involved, contact your bank through its official app or phone number as soon as possible.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧾</div>
+      <h3>Save the evidence</h3>
+      <p>Keep transaction IDs, dates, messages, phone numbers and relevant screenshots.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>Report the incident</h3>
+      <p>Use the official National Cyber Crime Reporting Portal and follow its instructions.</p>
+    </div>
+  </div>
+
+  <div style="height:20px"></div>
+
+  <div class="emergency">
+    <h3>Financial Cyber Fraud Helpline</h3>
+    <div class="number">1930</div>
+    <p>Call 1930 promptly to report financial cyber fraud in India. Also complete the complaint process on the official portal as instructed.</p>
+    <a class="btn" style="background:#a52d36;color:white" href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener">Report on cybercrime.gov.in ↗</a>
+  </div>
+</div>
+</section>
+
+<section class="section white" id="resources">
+<div class="wrap">
+  <div class="kicker">Trusted links</div>
+  <h2>Go straight to official sources</h2>
+  <p class="sub">Use trusted official websites for cybercrime reporting, safe banking guidance and digital security services.</p>
+
+  <div class="resource-grid">
+    <div class="resource">
+      <b>Cyber Crime Reporting</b>
+      <p>Report cybercrime and access official reporting information.</p>
+      <a href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in ↗</a>
+    </div>
+    <div class="resource">
+      <b>Reserve Bank of India</b>
+      <p>Read financial education and safe banking guidance.</p>
+      <a href="https://www.rbi.org.in/" target="_blank" rel="noopener">rbi.org.in ↗</a>
+    </div>
+    <div class="resource">
+      <b>Digital India</b>
+      <p>Learn about digital services and online safety initiatives.</p>
+      <a href="https://www.digitalindia.gov.in/" target="_blank" rel="noopener">digitalindia.gov.in ↗</a>
+    </div>
+    <div class="resource">
+      <b>Sanchar Saathi</b>
+      <p>Access telecom-related citizen services and safety tools.</p>
+      <a href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener">sancharsaathi.gov.in ↗</a>
+    </div>
+  </div>
+</div>
+</section>
+
 </main>
-<footer class="footer"><div class="wrap"><div class="footgrid">
-<div><h3>JanSetu</h3><p>Connecting people with awareness, reliable information and safer digital habits.</p></div>
-<div><h3>Explore</h3><a href="#schemes">Government schemes</a><a href="#prevent">Prevent scams</a><a href="#examples">Scam examples</a><a href="#scamlab">Scam Lab</a><a href="#report">Get help</a></div>
-<div><h3>Remember</h3><p>Stop. Verify. Never share your OTP or PIN. Report suspicious activity promptly.</p></div>
-</div><div class="copyright"><span>© 2026 JanSetu • Student awareness project</span><span>Independent educational project. Not affiliated with any government department.</span></div></div></footer>
+
+<footer class="footer">
+<div class="wrap">
+  <div class="footer-grid">
+    <div>
+      <h3>JanSetu</h3>
+      <p>Helping people recognise online risks, protect their information and build safer digital habits.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="#prevent">Prevent Scams</a>
+      <a href="#examples">Scam Examples</a>
+      <a href="#scamlab">Scam Lab</a>
+      <a href="#report">Get Help</a>
+    </div>
+    <div>
+      <h3>Remember</h3>
+      <p>Stop. Verify. Never share your OTP or PIN.</p>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 JanSetu • Student awareness project<br>
+    Independent educational project. Not affiliated with any government department.
+  </div>
+</div>
+</footer>
+
 <script>
-const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-const search=document.getElementById('schemeSearch'),filter=document.getElementById('schemeFilter'),schemes=[...document.querySelectorAll('.scheme-card')];
-function filterSchemes(){const q=search.value.toLowerCase(),f=filter.value;schemes.forEach(s=>{const matchText=s.innerText.toLowerCase().includes(q),matchCat=f==='all'||s.dataset.category===f||s.dataset.category==='all';s.style.display=matchText&&matchCat?'flex':'none'})}
-search.addEventListener('input',filterSchemes);filter.addEventListener('change',filterSchemes);
-const quiz=document.getElementById('quiz'),start=document.getElementById('quizStart'),result=document.getElementById('quizResult'),again=document.getElementById('quizAgain');
-start.addEventListener('click',()=>{quiz.classList.add('show');quiz.scrollIntoView({behavior:'smooth',block:'center'})});
-document.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.option').forEach(b=>b.disabled=true);if(btn.dataset.correct==='true'){result.textContent='Correct! Never share an OTP. Contact your bank using an official channel.';result.style.color='#16845b'}else{result.textContent='Not quite. Never share an OTP. Contact your bank using an official channel.';result.style.color='#c43b45'}again.style.display='inline-flex'}));
-again.addEventListener('click',()=>{document.querySelectorAll('.option').forEach(b=>b.disabled=false);result.textContent='';again.style.display='none'});
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-// Scam Lab: all message analysis happens locally in this page.
-const messageInput=document.getElementById('messageInput');
-const scanResult=document.getElementById('scanResult');
-document.getElementById('loadDemo').addEventListener('click',()=>{messageInput.value='URGENT! Your bank account will be blocked today. Share your OTP and click this link immediately to verify your KYC and receive your refund.';scanResult.classList.remove('show')});
-document.getElementById('clearMessage').addEventListener('click',()=>{messageInput.value='';scanResult.classList.remove('show')});
-document.getElementById('scanMessage').addEventListener('click',()=>{
- const text=messageInput.value.trim().toLowerCase();
- if(!text){scanResult.innerHTML='<b>Add a message first.</b><p>Try the demo message if you want to practise.</p>';scanResult.classList.add('show');return}
- const checks=[
-  {words:['urgent','immediately','right now','today','within 24 hours','final warning','blocked'],label:'Pressure or urgency'},
-  {words:['otp','one time password','pin','password','cvv'],label:'Request for secret credentials'},
-  {words:['click this link','click here','verify now','bit.ly','tinyurl','http://'],label:'Link or unexpected verification request'},
-  {words:['processing fee','pay now','transfer money','send money','fee to receive'],label:'Payment demand or advance fee'},
-  {words:['prize','winner','congratulations','cash reward','free gift','lottery'],label:'Unexpected prize or reward'}
- ];
- const found=checks.filter(c=>c.words.some(w=>text.includes(w)));
- const count=found.length;
- const heading=count>=3?'Several warning signs found':count===2?'Some warning signs found':count===1?'A warning sign may be present':'No common warning words detected';
- const width=Math.min(100,count*22);
- scanResult.innerHTML='<b>'+heading+'</b><div class="meter"><span style="width:'+width+'%"></span></div><p style="font-size:12px;margin:0;color:#627086">Pattern indicator: '+count+' of 5 clue groups matched. This is not a probability or a verdict.</p>'+(count?'<ul class="flag-list">'+found.map(x=>'<li>'+x.label+'</li>').join('')+'</ul>':'<p style="font-size:13px">The scanner did not find the patterns it checks for. A message can still be fraudulent even when no warning words are detected.</p>')+'<p style="font-size:12px;margin:12px 0 0"><b>Safest next step:</b> Do not use links or phone numbers in the message. Verify through the organisation’s official app or website.</p>';
- scanResult.classList.add('show');
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
 });
-const scenarios=[
- {text:'A caller says they are from your bank and asks for the OTP to cancel a payment you did not make.',choices:[['Share the OTP so they can help.',false],['End the call and contact your bank using its official number or app.',true],['Send the OTP to a family group for advice.',false]],why:'Correct. Never share an OTP. Contact your bank using a trusted official channel.'},
- {text:'A message says you have won a government reward, but you must pay a processing fee first.',choices:[['Pay quickly before the offer expires.',false],['Check the offer on an official government website; do not pay through the message.',true],['Forward the link to others to see if it works.',false]],why:'Correct. Unexpected rewards and advance-fee demands are common warning signs. Verify independently.'},
- {text:'You clicked a suspicious link and entered your banking password.',choices:[['Ignore it and hope nothing happens.',false],['Use the official bank app/site to secure the account, change the password, contact the bank and report any loss.',true],['Reply to the sender and ask them to delete your details.',false]],why:'Correct. Act promptly through official channels, secure the account and report suspected financial fraud.'}
-];
-let scenarioIndex=0,scenarioScore=0,scenarioDone=0;
-const scenarioText=document.getElementById('scenarioText'),scenarioChoices=document.getElementById('scenarioChoices'),scenarioFeedback=document.getElementById('scenarioFeedback'),nextScenario=document.getElementById('nextScenario');
-function renderScenario(){const s=scenarios[scenarioIndex];scenarioText.innerHTML='<b>'+s.text+'</b>';scenarioChoices.innerHTML='';scenarioFeedback.textContent='';nextScenario.style.display='none';s.choices.forEach(([label,correct])=>{const b=document.createElement('button');b.className='scenario-choice';b.textContent=label;b.addEventListener('click',()=>{[...scenarioChoices.children].forEach(x=>x.disabled=true);scenarioDone++;if(correct){scenarioScore++;scenarioFeedback.textContent='✓ Safe choice! '+s.why;scenarioFeedback.style.color='#16845b'}else{scenarioFeedback.textContent='Not the safest choice. '+s.why;scenarioFeedback.style.color='#c43b45'}updateScore();nextScenario.textContent=scenarioIndex===scenarios.length-1?'Restart challenge ↻':'Next situation →';nextScenario.style.display='inline-flex'});scenarioChoices.appendChild(b)})}
-function updateScore(){document.getElementById('labScore').textContent=scenarioScore+' / '+scenarioDone;document.getElementById('labProgress').textContent=Math.round(scenarioDone/scenarios.length*100)+'%';document.getElementById('labLevel').textContent=scenarioScore===3&&scenarioDone===3?'Safety Pro':scenarioScore>=2?'Alert Scout':scenarioDone?'Learner':'Rookie'}
-nextScenario.addEventListener('click',()=>{if(scenarioIndex===scenarios.length-1){scenarioIndex=0;scenarioScore=0;scenarioDone=0;updateScore()}else scenarioIndex++;renderScenario()});
-renderScenario();
-document.querySelectorAll('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.reveal);el.classList.toggle('show');b.textContent=el.classList.contains('show')?'Hide clue':'Reveal the clue'}));
 
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+/* MINI QUIZ */
+const quiz = document.getElementById("quiz");
+const quizStart = document.getElementById("quizStart");
+const quizResult = document.getElementById("quizResult");
+const quizAgain = document.getElementById("quizAgain");
+
+quizStart.addEventListener("click", () => {
+  quiz.classList.add("show");
+  quiz.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+document.querySelectorAll(".option").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".option").forEach(b => b.disabled = true);
+
+    if (button.dataset.correct === "true") {
+      quizResult.textContent = "Correct! Never share an OTP. Contact your bank through an official channel.";
+      quizResult.style.color = "#16845b";
+    } else {
+      quizResult.textContent = "Not quite. Never share an OTP. Contact your bank through an official channel.";
+      quizResult.style.color = "#c43b45";
+    }
+
+    quizAgain.style.display = "inline-block";
+  });
+});
+
+quizAgain.addEventListener("click", () => {
+  document.querySelectorAll(".option").forEach(b => b.disabled = false);
+  quizResult.textContent = "";
+  quizAgain.style.display = "none";
+});
+
+/* SCAM MESSAGE SCANNER */
+const messageInput = document.getElementById("messageInput");
+const scanResult = document.getElementById("scanResult");
+
+document.getElementById("loadDemo").addEventListener("click", () => {
+  messageInput.value = "URGENT! Your bank account will be blocked today. Share your OTP and click this link immediately to verify your KYC.";
+  scanResult.classList.remove("show");
+});
+
+document.getElementById("clearMessage").addEventListener("click", () => {
+  messageInput.value = "";
+  scanResult.classList.remove("show");
+});
+
+document.getElementById("scanMessage").addEventListener("click", () => {
+  const text = messageInput.value.trim().toLowerCase();
+
+  if (!text) {
+    scanResult.innerHTML = "<b>Add a message first.</b><p>Try the demo message to practise.</p>";
+    scanResult.classList.add("show");
+    return;
+  }
+
+  const checks = [
+    {words:["urgent","immediately","right now","today","blocked"],label:"Pressure or urgency"},
+    {words:["otp","one time password","pin","password","cvv"],label:"Request for private credentials"},
+    {words:["click this link","click here","verify now","http://","bit.ly"],label:"Unexpected link or verification request"},
+    {words:["processing fee","pay now","transfer money","send money"],label:"Payment demand"},
+    {words:["prize","winner","congratulations","cash reward","free gift"],label:"Unexpected prize or reward"}
+  ];
+
+  const found = checks.filter(group =>
+    group.words.some(word => text.includes(word))
+  );
+
+  let heading = "No common warning words detected";
+
+  if (found.length >= 3) heading = "Several warning signs found";
+  else if (found.length === 2) heading = "Some warning signs found";
+  else if (found.length === 1) heading = "A warning sign may be present";
+
+  scanResult.innerHTML = "<b>" + heading + "</b><p>" +
+    found.length + " of 5 clue groups matched.</p>" +
+    (found.length
+      ? "<ul>" + found.map(item => "<li>" + item.label + "</li>").join("") + "</ul>"
+      : "<p>The scanner did not find the patterns it checks for. A message can still be fraudulent.</p>") +
+    "<p><b>Safest next step:</b> Do not use links or phone numbers in the message. Verify through the organisation's official app or website.</p>";
+
+  scanResult.classList.add("show");
+});
+
+/* SCAM DECISION CHALLENGE */
+const scenarios = [
+  {
+    text:"A caller says they are from your bank and asks for your OTP to cancel a payment.",
+    choices:[
+      ["Share the OTP so they can help.",false],
+      ["End the call and contact your bank through its official number or app.",true],
+      ["Send the OTP to a family group.",false]
+    ],
+    why:"Correct. Never share an OTP. Contact your bank using a trusted official channel."
+  },
+  {
+    text:"A message says you won a reward, but you must pay a processing fee first.",
+    choices:[
+      ["Pay quickly before the offer expires.",false],
+      ["Check the offer on an official website. Do not pay through the message.",true],
+      ["Forward the link to others.",false]
+    ],
+    why:"Correct. Unexpected rewards and advance-fee demands are common warning signs."
+  },
+  {
+    text:"You clicked a suspicious link and entered your banking password.",
+    choices:[
+      ["Ignore it and hope nothing happens.",false],
+      ["Secure the account through the official bank app, contact the bank and report any loss.",true],
+      ["Reply to the sender and ask them to delete your details.",false]
+    ],
+    why:"Correct. Act promptly through official channels and secure your account."
+  }
+];
+
+let scenarioIndex = 0;
+let scenarioScore = 0;
+let scenarioDone = 0;
+
+const scenarioText = document.getElementById("scenarioText");
+const scenarioChoices = document.getElementById("scenarioChoices");
+const scenarioFeedback = document.getElementById("scenarioFeedback");
+const nextScenario = document.getElementById("nextScenario");
+
+function updateScore() {
+  document.getElementById("labScore").textContent =
+    scenarioScore + " / " + scenarioDone;
+
+  document.getElementById("labProgress").textContent =
+    Math.round(scenarioDone / scenarios.length * 100) + "%";
+
+  document.getElementById("labLevel").textContent =
+    scenarioScore === 3 && scenarioDone === 3 ? "Safety Pro" :
+    scenarioScore >= 2 ? "Alert Scout" :
+    scenarioDone ? "Learner" : "Rookie";
+}
+
+function renderScenario() {
+  const scenario = scenarios[scenarioIndex];
+
+  scenarioText.textContent = scenario.text;
+  scenarioChoices.innerHTML = "";
+  scenarioFeedback.textContent = "";
+  nextScenario.style.display = "none";
+
+  scenario.choices.forEach(([label,correct]) => {
+    const button = document.createElement("button");
+    button.className = "scenario-choice";
+    button.textContent = label;
+
+    button.addEventListener("click", () => {
+      [...scenarioChoices.children].forEach(b => b.disabled = true);
+
+      scenarioDone++;
+
+      if (correct) {
+        scenarioScore++;
+        scenarioFeedback.textContent = "✓ Safe choice! " + scenario.why;
+        scenarioFeedback.style.color = "#16845b";
+      } else {
+        scenarioFeedback.textContent = "Not the safest choice. " + scenario.why;
+        scenarioFeedback.style.color = "#c43b45";
+      }
+
+      updateScore();
+
+      nextScenario.textContent =
+        scenarioIndex === scenarios.length - 1
+        ? "Restart Challenge ↻"
+        : "Next Situation →";
+
+      nextScenario.style.display = "inline-block";
+    });
+
+    scenarioChoices.appendChild(button);
+  });
+}
+
+nextScenario.addEventListener("click", () => {
+  if (scenarioIndex === scenarios.length - 1) {
+    scenarioIndex = 0;
+    scenarioScore = 0;
+    scenarioDone = 0;
+    updateScore();
+  } else {
+    scenarioIndex++;
+  }
+
+  renderScenario();
+});
+
+renderScenario();
 </script>
+
 </body>
 </html>
