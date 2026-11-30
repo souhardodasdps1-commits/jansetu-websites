@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Business! | JanSetu</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f2f6ff;
+  color:#172b4d;
+}
+header{
+  background:linear-gradient(120deg,#102c50,#2459a6);
+  color:white;
+  text-align:center;
+  padding:45px 20px;
+}
+header h1{font-size:38px;margin:0 0 12px}
+header p{font-size:17px;line-height:1.6;margin:auto;max-width:750px}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.intro,.activity,.profile,.result{
+  background:white;
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 5px 20px rgba(20,50,90,.08);
+}
+.intro h2,.activity h2{margin-top:0}
+.profiles{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:17px;
+}
+.profile{
+  border:2px solid #e0e9f7;
+  cursor:pointer;
+  transition:.2s;
+  margin:0;
+}
+.profile:hover{border-color:#2865d8;transform:translateY(-3px)}
+.profile.selected{border-color:#2865d8;background:#f0f5ff}
+.profile h3{margin:0 0 12px;color:#2057ad}
+.profile p{line-height:1.6;margin-bottom:0}
+.tag{
+  display:inline-block;
+  background:#e9f0ff;
+  color:#2459a6;
+  border-radius:20px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+textarea{
+  width:100%;
+  min-height:135px;
+  border:2px solid #d7e1ef;
+  border-radius:12px;
+  padding:15px;
+  font:16px Arial;
+  resize:vertical;
+  outline:none;
+}
+textarea:focus{border-color:#2865d8}
+button{
+  border:0;
+  border-radius:10px;
+  padding:13px 22px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:14px;
+}
+.primary{background:#2462d5;color:white}
+.secondary{background:#eaf0fa;color:#1d477e}
+button:hover{opacity:.9}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none}
+.result{
+  border-left:6px solid #2865d8;
+  line-height:1.7;
+}
+.result.good{border-color:#16834b}
+.result.partial{border-color:#d18a12}
+.result.bad{border-color:#d34b4b}
+.result h2{margin-top:0}
+.correct-answer{
+  background:#f0f5ff;
+  padding:15px;
+  border-radius:10px;
+  margin-top:12px;
+}
+.score{
+  background:#102c50;
+  color:white;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  margin-bottom:20px;
+  font-weight:bold;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#64748b;
+  font-size:14px;
+}
+@media(max-width:600px){
+  header h1{font-size:29px}
+  .intro,.activity,.profile,.result{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Build Your Business!</h1>
+  <p>Think like an entrepreneur! Choose a profile, understand the person's needs and explain how a bank could help their business.</p>
+</header>
+
+<main class="container">
+
+<section class="intro">
+  <h2>Welcome to the Activity!</h2>
+  <p>We have prepared fictional entrepreneur profiles. Select any one profile and type your answer in your own words.</p>
+  <p><strong>Remember:</strong> Your answer does not have to match the expected answer word for word. Focus on explaining the correct idea!</p>
+</section>
+
+<div class="score">
+  Your Score: <span id="score">0</span> / <span id="total">0</span>
+</div>
+
+<section class="activity">
+  <h2>Choose an Entrepreneur</h2>
+  <div class="profiles" id="profiles"></div>
+</section>
+
+<section class="activity hidden" id="answerArea">
+  <span class="tag" id="profileNumber"></span>
+  <h2 id="selectedTitle"></h2>
+  <p id="description"></p>
+  <h3>Question</h3>
+  <p id="question"></p>
+
+  <label for="answer"><strong>Type your answer below:</strong></label>
+  <textarea id="answer" placeholder="Write your answer here..."></textarea>
+  <button class="primary" onclick="checkAnswer()">Check My Answer</button>
+  <button class="secondary" onclick="resetAnswer()">Clear Answer</button>
+</section>
+
+<section class="result hidden" id="result"></section>
+
+</main>
+
+<footer>
+  <strong>JanSetu | Build Your Business!</strong>
+  <p>Learn how financial support can help turn business ideas into reality.</p>
+</footer>
+
+<script>
+const profiles = [
+{
+ id:1,
+ name:"Meena's Tailoring Unit",
+ description:"Meena knows tailoring and wants to start her own tailoring unit. She needs money to purchase two sewing machines and raw materials.",
+ question:"What financial support could Meena explore?",
+ expected:"The bank could provide Meena with an eligible MUDRA loan or another suitable business loan. She can use the money to purchase two sewing machines and raw materials to start her tailoring unit.",
+ groups:[
+  ["mudra","business loan","loan","financial support","bank loan"],
+  ["sewing machine","machine","tailoring equipment"],
+  ["raw material","fabric","cloth","materials"]
+ ]
+},
+{
+ id:2,
+ name:"Rafiq's Grocery Shop",
+ description:"Rafiq runs a small grocery shop. He wants to purchase additional stock and improve his storage facilities.",
+ question:"Why might Rafiq need a business loan?",
+ expected:"The bank could provide Rafiq with a business loan or working capital loan. He can use the money to purchase additional stock and improve his storage facilities.",
+ groups:[
+  ["business loan","working capital","loan","financial support"],
+  ["stock","goods","products","inventory"],
+  ["storage","store","facilities","refrigerator","equipment"]
+ ]
+},
+{
+ id:3,
+ name:"Lakshmi's Women's SHG",
+ description:"Lakshmi and nine other women have formed a Self-Help Group. They want to start a homemade snacks business but need money to purchase equipment and packaging materials.",
+ question:"How can Lakshmi and her group approach a bank?",
+ expected:"They may approach a bank through the SHG-Bank Linkage Programme. The group can seek a suitable loan to purchase equipment and packaging materials for their homemade snacks business.",
+ groups:[
+  ["self help group","shg","women group","group loan"],
+  ["bank linkage","shg-bank linkage","linkage programme","approach a bank"],
+  ["equipment","machine","tools"],
+  ["packaging","packing material","materials"]
+ ]
+},
+{
+ id:4,
+ name:"Arjun's Mobile Repair Shop",
+ description:"Arjun is skilled in mobile repair. He wants to open a small repair shop and buy tool kits and spare parts. He also wants to set up a comfortable workspace for his customers.",
+ question:"How could a bank help Arjun's business?",
+ expected:"The bank could provide Arjun with a small business loan or microloan. He can use the money to purchase repair tools and spare parts and set up a proper workspace for his customers.",
+ groups:[
+  ["business loan","microloan","micro loan","loan","financial support"],
+  ["tool","repair tools","tool kit","equipment"],
+  ["spare parts","parts","components"],
+  ["workspace","shop","workplace","customer area"]
+ ]
+},
+{
+ id:5,
+ name:"Priya's Bakery",
+ description:"Priya loves baking and wants to start a bakery from home. She needs funds to buy an oven, ingredients and packaging boxes. She also dreams of growing her business and opening a small shop soon.",
+ question:"How could a bank help Priya's bakery?",
+ expected:"The bank could provide Priya with a suitable business loan. She can use the money to purchase an oven, baking ingredients and packaging materials and expand her bakery business.",
+ groups:[
+  ["business loan","loan","financial support","bank loan"],
+  ["oven","baking equipment"],
+  ["ingredient","baking material","flour"],
+  ["packaging","boxes","packing material"],
+  ["expand","grow","shop","business"]
+ ]
+},
+{
+ id:6,
+ name:"Suresh's Organic Farm",
+ description:"Suresh runs a small organic farm. He wants to grow more crops and supply fresh organic vegetables to nearby markets. He needs a loan to buy better seeds, irrigation equipment and a small tractor.",
+ question:"How could a bank help Suresh's organic farm?",
+ expected:"The bank could provide Suresh with an agriculture loan. He can use the money to purchase better seeds, irrigation equipment and a small tractor to improve and expand his organic farm.",
+ groups:[
+  ["agriculture loan","farm loan","loan","financial support"],
+  ["seed","seeds"],
+  ["irrigation","water equipment","watering"],
+  ["tractor","farm equipment","farming equipment"]
+ ]
+},
+{
+ id:7,
+ name:"Kavya's Online Store",
+ description:"Kavya runs an online store that sells fashion accessories. She wants to buy more trendy products and improve her website to attract more customers. She needs a loan to grow her business.",
+ question:"How could a bank help Kavya's online store?",
+ expected:"The bank could provide Kavya with a business loan or working capital loan. She can use the money to increase her stock and improve her website to attract more customers.",
+ groups:[
+  ["business loan","working capital","loan","financial support"],
+  ["stock","inventory","products","goods"],
+  ["website","online store","online platform"],
+  ["customers","customer","sales","attract"]
+ ]
+},
+{
+ id:8,
+ name:"Deepak's Food Truck",
+ description:"Deepak has a food truck that serves street food like burgers, pasta and noodles. He wants to expand his business and set up a second truck. He needs a loan to buy it.",
+ question:"How can a bank help Deepak buy a second food truck?",
+ expected:"The bank could provide Deepak with a suitable business loan. He can use the money to purchase a second food truck and expand his business to reach more customers.",
+ groups:[
+  ["business loan","vehicle loan","loan","financial support"],
+  ["second truck","another truck","food truck","truck"],
+  ["expand","growth","grow","business"],
+  ["customers","more customers","sales"]
+ ]
+}
+];
+
+let selected=null;
+let score=0;
+let completed=new Set();
+
+document.getElementById("total").textContent=profiles.length;
+
+function renderProfiles(){
+ const area=document.getElementById("profiles");
+ area.innerHTML="";
+ profiles.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="profile";
+  card.innerHTML=`
+   <span class="tag">PROFILE ${p.id}</span>
+   <h3>${p.name}</h3>
+   <p>${p.description}</p>
+   <button class="secondary">Choose Profile</button>
+  `;
+  card.onclick=()=>chooseProfile(p.id);
+  area.appendChild(card);
+ });
+}
+
+function chooseProfile(id){
+ selected=profiles.find(p=>p.id===id);
+ document.querySelectorAll(".profile").forEach((card,i)=>{
+  card.classList.toggle("selected",profiles[i].id===id);
+ });
+ document.getElementById("answerArea").classList.remove("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("profileNumber").textContent="PROFILE "+selected.id;
+ document.getElementById("selectedTitle").textContent=selected.name;
+ document.getElementById("description").textContent=selected.description;
+ document.getElementById("question").textContent=selected.question;
+ document.getElementById("answer").value="";
+ document.getElementById("answerArea").scrollIntoView({behavior:"smooth"});
+}
+
+function normalise(text){
+ return text.toLowerCase()
+ .replace(/[^a-z0-9\s-]/g," ")
+ .replace(/\s+/g," ")
+ .trim();
+}
+
+function groupMatched(answer,group){
+ return group.some(term=>{
+  const t=normalise(term);
+  return answer.includes(t);
+ });
+}
+
+function checkAnswer(){
+ if(!selected)return;
+
+ const raw=document.getElementById("answer").value.trim();
+ const answer=normalise(raw);
+
+ if(answer.length<12){
+  showResult("partial","Keep going!","Try writing a little more about the type of financial support and what the person would use it for.",selected.expected);
+  return;
+ }
+
+ const matched=selected.groups.filter(group=>groupMatched(answer,group)).length;
+ const ratio=matched/selected.groups.length;
+ let points=0;
+ let type="",heading="",message="";
+
+ if(ratio>=0.75){
+  points=1;
+  type="good";
+  heading="Excellent! You got it right!";
+  message="Your answer covers the main ideas. Great work thinking like an entrepreneur!";
+ }else if(ratio>=0.4){
+  points=0.5;
+  type="partial";
+  heading="Well tried!";
+  message="You have understood part of the situation. Read the suggested answer below and see what you could add.";
+ }else{
+  points=0;
+  type="bad";
+  heading="Not quite! Keep learning.";
+  message="Your answer needs a little more detail. Check the expected answer below and try to understand the financial support needed.";
+ }
+
+ if(!completed.has(selected.id)){
+  completed.add(selected.id);
+  score+=points;
+  document.getElementById("score").textContent=score;
+ }
+
+ showResult(type,heading,message,selected.expected);
+}
+
+function showResult(type,heading,message,expected){
+ const box=document.getElementById("result");
+ box.className="result "+type;
+ box.classList.remove("hidden");
+ box.innerHTML=`
+  <h2>${heading}</h2>
+  <p>${message}</p>
+  <div class="correct-answer">
+   <strong>Suggested answer:</strong>
+   <p>${expected}</p>
+  </div>
+  <button class="primary" onclick="chooseProfile(${selected.id})">Try This Profile Again</button>
+  <button class="secondary" onclick="nextProfile()">Choose Another Profile</button>
+ `;
+ box.scrollIntoView({behavior:"smooth"});
+}
+
+function resetAnswer(){
+ document.getElementById("answer").value="";
+ document.getElementById("result").classList.add("hidden");
+}
+
+function nextProfile(){
+ document.getElementById("answerArea").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.querySelector(".activity").scrollIntoView({behavior:"smooth"});
+}
+
+renderProfiles();
+</script>
+
+</body>
+</html>
