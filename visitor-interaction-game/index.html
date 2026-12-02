@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Visitor Interaction Game | JanSetu</title>
 
 <style>
@@ -16,6 +16,15 @@ body {
   font-family: Arial, sans-serif;
   background: #f2f6ff;
   color: #18304c;
+}
+
+.gift-notice {
+  background: #fff3cd;
+  color: #856404;
+  text-align: center;
+  padding: 12px 8px;
+  font-size: 15px;
+  font-weight: bold;
 }
 
 header {
@@ -153,6 +162,31 @@ header p {
   border: 1px solid #dc2626;
 }
 
+.gift-registration {
+  margin-top: 20px;
+  padding: 18px;
+  background: #f8faff;
+  color: #18304c;
+  border: 2px solid #dce6f5;
+  border-radius: 12px;
+}
+
+.gift-registration h3 {
+  color: #2057ad;
+}
+
+.gift-registration p {
+  font-weight: normal;
+}
+
+.gift-registration iframe {
+  width: 100%;
+  height: 700px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+}
+
 .next-button, .restart-button {
   display: block;
   width: 100%;
@@ -180,17 +214,6 @@ header p {
   color: #2057ad;
 }
 
-.gift-message {
-  background: #dcfce7;
-  color: #166534;
-  border: 2px solid #16a34a;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 20px;
-  line-height: 1.7;
-  font-weight: bold;
-}
-
 footer {
   text-align: center;
   padding: 25px;
@@ -206,11 +229,23 @@ footer {
   .question {
     font-size: 18px;
   }
+
+  .gift-notice {
+    font-size: 12px;
+  }
+
+  .gift-registration iframe {
+    height: 750px;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<div class="gift-notice">
+  🎁 ONE GIFT PER PARENT ONLY
+</div>
 
 <header>
   <h1>Visitor Interaction Game</h1>
@@ -225,7 +260,7 @@ footer {
       Read each situation carefully and identify the correct
       banking service or facility.
     </p>
-    <p><strong>Choose the correct option to earn your score!</strong></p>
+    <p><strong>Choose the correct option and test your knowledge!</strong></p>
   </section>
 
   <section class="game-card" id="game">
@@ -259,16 +294,6 @@ footer {
     <h3 id="finalScore"></h3>
 
     <p id="finalMessage"></p>
-
-    <div class="gift-message">
-      Thank you for participating!
-
-      <br><br>
-
-      🎁 You can collect a gift from
-      <strong>Station 1</strong>, which is on the
-      right side when entering.
-    </div>
 
     <button class="restart-button" onclick="restartGame()">
       Play Again
@@ -387,7 +412,7 @@ const questions = [
 
   {
     question:
-      "A customer uses banking services through an authorised small banking outlet or kiosk instead of travelling to a traditional bank branch. Identify the service shown on the Kiosk Banking card.",
+      "A customer uses banking services through an authorised small banking outlet or kiosk instead of travelling to a traditional bank branch. Identify the service.",
 
     options: [
       "Kiosk Banking",
@@ -404,6 +429,17 @@ const questions = [
 let currentQuestion = 0;
 let totalScore = 0;
 let answered = false;
+let giftAwarded = false;
+
+const praiseMessages = [
+  "🌟 Excellent! Another correct answer!",
+  "👏 Very good! Keep it up!",
+  "🏆 Amazing! You know your banking services!",
+  "💯 Brilliant! You're doing great!",
+  "⭐ Fantastic! Keep going!",
+  "🎯 Perfect answer! Well done!",
+  "🙌 Outstanding! You're on a roll!"
+];
 
 function loadQuestion() {
 
@@ -425,7 +461,7 @@ function loadQuestion() {
   const feedback = document.getElementById("feedback");
   feedback.className = "feedback";
   feedback.style.display = "none";
-  feedback.textContent = "";
+  feedback.innerHTML = "";
 
   const nextButton = document.getElementById("nextButton");
   nextButton.style.display = "none";
@@ -479,10 +515,44 @@ function checkAnswer(button, selected) {
 
     feedback.className = "feedback correct-feedback";
 
-    feedback.innerHTML =
-      "✓ Well done! It is correct!<br><br>" +
-      "🎁 You can collect a gift from Station 1, " +
-      "which is on the right side when entering.";
+    if (!giftAwarded) {
+
+      feedback.innerHTML = `
+        🎉 Well done! Your answer is correct!
+
+        <br><br>
+
+        🎁 Congratulations! You can collect ONE gift per parent
+        from Station 1, which is on the right side when entering.
+
+        <div class="gift-registration">
+
+          <h3>🎁 Gift Collection Registration</h3>
+
+          <p>
+            Please enter the parent's full name in the form below
+            and submit the registration to record the gift collection.
+          </p>
+
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSe6jsSVybG_PCsi3H4vVkWCYmkGniRh5oOPRUtTOsVsTj47QQ/viewform?embedded=true"
+            title="Gift Collection Registration Form">
+            Loading…
+          </iframe>
+
+        </div>
+      `;
+
+      giftAwarded = true;
+
+    } else {
+
+      const randomMessage =
+        praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+
+      feedback.textContent = randomMessage;
+
+    }
 
   } else {
 
@@ -560,6 +630,7 @@ function restartGame() {
 
   currentQuestion = 0;
   totalScore = 0;
+  giftAwarded = false;
 
   document.getElementById("result").style.display = "none";
   document.getElementById("game").style.display = "block";
