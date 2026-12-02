@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>JanSetu | All Websites</title>
+<title>Visitor Interaction Game | JanSetu</title>
 
 <style>
 * {
@@ -13,74 +12,183 @@
 }
 
 body {
+  margin: 0;
   font-family: Arial, sans-serif;
   background: #f2f6ff;
   color: #18304c;
-  margin: 0;
-  padding: 0;
 }
 
 header {
   background: linear-gradient(135deg, #12345a, #2865c7);
   color: white;
   text-align: center;
-  padding: 55px 20px;
+  padding: 45px 20px;
 }
 
 header h1 {
-  font-size: 42px;
+  font-size: 36px;
   margin: 0 0 12px;
 }
 
 header p {
-  font-size: 17px;
   margin: 0;
+  font-size: 16px;
 }
 
 .container {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 0 20px;
+  max-width: 760px;
+  margin: 35px auto;
+  padding: 0 18px;
 }
 
-h2 {
+.intro, .game-card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(20,50,90,0.08);
+  margin-bottom: 22px;
+}
+
+.intro {
   text-align: center;
+}
+
+.intro h2 {
+  color: #2057ad;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #52647a;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 9px;
+  background: #e4eaf3;
+  border-radius: 20px;
+  overflow: hidden;
   margin-bottom: 25px;
 }
 
-.websites {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #2865c7;
+  transition: width 0.3s;
 }
 
-.websites a {
-  display: block;
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  border: 2px solid #dce6f5;
-  text-decoration: none;
-  color: #2057ad;
-  font-size: 19px;
+.question {
+  font-size: 20px;
   font-weight: bold;
-  box-shadow: 0 5px 15px rgba(20, 50, 90, 0.07);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.option {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #dce6f5;
+  border-radius: 10px;
+  background: #f8faff;
+  color: #18304c;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
   transition: 0.2s;
 }
 
-.websites a:hover {
-  transform: translateY(-4px);
+.option:hover:not(:disabled) {
   border-color: #2865c7;
-  background: #f8faff;
+  background: #edf4ff;
 }
 
-.websites a span {
+.option:disabled {
+  cursor: default;
+}
+
+.option.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #166534;
+  font-weight: bold;
+}
+
+.option.wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+  font-weight: bold;
+}
+
+.feedback {
+  display: none;
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 10px;
+  line-height: 1.6;
+  font-weight: bold;
+}
+
+.correct-feedback {
   display: block;
-  font-size: 14px;
-  color: #64748b;
-  font-weight: normal;
-  margin-top: 10px;
-  line-height: 1.5;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #16a34a;
+}
+
+.wrong-feedback {
+  display: block;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #dc2626;
+}
+
+.next-button, .restart-button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #2057ad;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.next-button:hover, .restart-button:hover {
+  background: #12345a;
+}
+
+#result {
+  display: none;
+  text-align: center;
+}
+
+#result h2 {
+  color: #2057ad;
+}
+
+.gift-message {
+  background: #dcfce7;
+  color: #166534;
+  border: 2px solid #16a34a;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+  line-height: 1.7;
+  font-weight: bold;
 }
 
 footer {
@@ -89,48 +197,84 @@ footer {
   color: #64748b;
   font-size: 14px;
 }
+
+@media(max-width:500px) {
+  header h1 {
+    font-size: 28px;
+  }
+
+  .question {
+    font-size: 18px;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>JanSetu</h1>
-  <p>Connecting People with Knowledge, Awareness and Opportunities</p>
+  <h1>Visitor Interaction Game</h1>
+  <p>Branchless Banking – Banking Beyond Branches</p>
 </header>
 
 <main class="container">
 
-  <h2>Explore Our Websites</h2>
+  <section class="intro">
+    <h2>Now It's Your Turn!</h2>
+    <p>
+      Read each situation carefully and identify the correct
+      banking service or facility.
+    </p>
+    <p><strong>Choose the correct option to earn your score!</strong></p>
+  </section>
 
-  <div class="websites">
+  <section class="game-card" id="game">
 
-    <a href="schemes-game/">
-      Schemes + Match the Scheme Game →
-      <span>Explore government schemes and test your knowledge through an interactive game.</span>
-    </a>
+    <div class="progress-info">
+      <span id="questionNumber">Question 1 of 8</span>
+      <span id="score">Score: 0</span>
+    </div>
 
-    <a href="cyber-safety/">
-      Cyber Safety Website →
-      <span>Learn how to identify online scams and stay safe on the internet.</span>
-    </a>
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
 
-    <a href="build-your-business/">
-      Build Your Business! →
-      <span>Explore entrepreneur profiles and learn how banks can support small businesses.</span>
-    </a>
+    <div class="question" id="question"></div>
 
-    <a href="visitor-interaction-game/">
-      Visitor Interaction Game →
-      <span>Answer interactive questions and discover different branchless banking services.</span>
-    </a>
+    <div class="options" id="options"></div>
 
-    <a href="feedback/">
-      Feedback Portal →
-      <span>Share your suggestions and feedback about JanSetu.</span>
-    </a>
+    <div class="feedback" id="feedback"></div>
 
-  </div>
+    <button class="next-button" id="nextButton"
+      onclick="nextQuestion()" style="display:none;">
+      Next Question →
+    </button>
+
+  </section>
+
+  <section class="game-card" id="result">
+
+    <h2>🎉 Game Completed!</h2>
+
+    <h3 id="finalScore"></h3>
+
+    <p id="finalMessage"></p>
+
+    <div class="gift-message">
+      Thank you for participating!
+
+      <br><br>
+
+      🎁 You can collect a gift from
+      <strong>Station 1</strong>, which is on the
+      right side when entering.
+    </div>
+
+    <button class="restart-button" onclick="restartGame()">
+      Play Again
+    </button>
+
+  </section>
 
 </main>
 
@@ -138,6 +282,295 @@ footer {
   <strong>JanSetu</strong>
   <p>Knowledge • Awareness • Empowerment</p>
 </footer>
+
+<script>
+
+const questions = [
+
+  {
+    question:
+      "Ramesh lives in a village far away from a bank and needs to withdraw money. Who can help him?",
+
+    options: [
+      "Business Correspondent",
+      "Doorstep Banking",
+      "India Post Payments Bank",
+      "Bank Manager"
+    ],
+
+    answer: "Business Correspondent"
+  },
+
+  {
+    question:
+      "A customer visits a nearby shop where a banking agent uses a small handheld device to help withdraw cash and check the account balance. Identify the banking device being used.",
+
+    options: [
+      "Mobile Banking",
+      "Micro-ATM",
+      "Kiosk Banking",
+      "Doorstep Banking"
+    ],
+
+    answer: "Micro-ATM"
+  },
+
+  {
+    question:
+      "A villager visits a nearby authorised banking outlet to open an account, deposit money and withdraw cash with the help of a banking agent. Identify the local banking facility.",
+
+    options: [
+      "Customer Service Point (CSP)",
+      "Mobile Banking",
+      "Doorstep Banking",
+      "Micro-ATM"
+    ],
+
+    answer: "Customer Service Point (CSP)"
+  },
+
+  {
+    question:
+      "An elderly woman is unable to visit the bank. A bank representative visits her home to help her withdraw cash and complete basic banking transactions. Identify the banking service.",
+
+    options: [
+      "Kiosk Banking",
+      "Business Correspondent",
+      "Doorstep Banking",
+      "Mobile Banking"
+    ],
+
+    answer: "Doorstep Banking"
+  },
+
+  {
+    question:
+      "Villagers can access banking services like cash deposits, withdrawals and balance enquiries through authorised agents and kiosks without visiting a bank branch. Identify the banking system.",
+
+    options: [
+      "Mobile Banking",
+      "Branchless Banking",
+      "Internet Banking",
+      "Traditional Banking"
+    ],
+
+    answer: "Branchless Banking"
+  },
+
+  {
+    question:
+      "A bank appoints a local person to guide villagers about banking services, help them fill out forms and create awareness about financial schemes without handling cash transactions. Identify this person.",
+
+    options: [
+      "Business Correspondent (BC)",
+      "Business Facilitator (BF)",
+      "Bank Manager",
+      "Customer"
+    ],
+
+    answer: "Business Facilitator (BF)"
+  },
+
+  {
+    question:
+      "A customer uses a smartphone to check their account balance, transfer money and make payments without visiting a bank. Identify the banking service.",
+
+    options: [
+      "Kiosk Banking",
+      "Doorstep Banking",
+      "Mobile Banking",
+      "Micro-ATM"
+    ],
+
+    answer: "Mobile Banking"
+  },
+
+  {
+    question:
+      "A customer uses banking services through an authorised small banking outlet or kiosk instead of travelling to a traditional bank branch. Identify the service shown on the Kiosk Banking card.",
+
+    options: [
+      "Kiosk Banking",
+      "Mobile Banking",
+      "Doorstep Banking",
+      "Business Facilitator"
+    ],
+
+    answer: "Kiosk Banking"
+  }
+
+];
+
+let currentQuestion = 0;
+let totalScore = 0;
+let answered = false;
+
+function loadQuestion() {
+
+  answered = false;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionNumber").textContent =
+    "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+  document.getElementById("score").textContent =
+    "Score: " + totalScore;
+
+  document.getElementById("progress").style.width =
+    (currentQuestion / questions.length * 100) + "%";
+
+  document.getElementById("question").textContent = q.question;
+
+  const feedback = document.getElementById("feedback");
+  feedback.className = "feedback";
+  feedback.style.display = "none";
+  feedback.textContent = "";
+
+  const nextButton = document.getElementById("nextButton");
+  nextButton.style.display = "none";
+  nextButton.textContent = "Next Question →";
+
+  const optionsBox = document.getElementById("options");
+  optionsBox.innerHTML = "";
+
+  q.options.forEach(option => {
+
+    const button = document.createElement("button");
+
+    button.className = "option";
+    button.textContent = option;
+
+    button.onclick = function() {
+      checkAnswer(button, option);
+    };
+
+    optionsBox.appendChild(button);
+
+  });
+
+}
+
+function checkAnswer(button, selected) {
+
+  if (answered) return;
+
+  answered = true;
+
+  const q = questions[currentQuestion];
+
+  const allOptions = document.querySelectorAll(".option");
+
+  allOptions.forEach(option => {
+
+    option.disabled = true;
+
+    if (option.textContent === q.answer) {
+      option.classList.add("correct");
+    }
+
+  });
+
+  const feedback = document.getElementById("feedback");
+
+  if (selected === q.answer) {
+
+    totalScore++;
+
+    feedback.className = "feedback correct-feedback";
+
+    feedback.innerHTML =
+      "✓ Well done! It is correct!<br><br>" +
+      "🎁 You can collect a gift from Station 1, " +
+      "which is on the right side when entering.";
+
+  } else {
+
+    button.classList.add("wrong");
+
+    feedback.className = "feedback wrong-feedback";
+
+    feedback.innerHTML =
+      "✗ Well tried, but it is wrong!<br><br>" +
+      "The correct answer is: <strong>" +
+      q.answer + "</strong>";
+
+  }
+
+  feedback.style.display = "block";
+
+  document.getElementById("score").textContent =
+    "Score: " + totalScore;
+
+  const nextButton = document.getElementById("nextButton");
+
+  nextButton.style.display = "block";
+
+  if (currentQuestion === questions.length - 1) {
+    nextButton.textContent = "See Final Result";
+  }
+
+}
+
+function nextQuestion() {
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+
+}
+
+function showResult() {
+
+  document.getElementById("game").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("finalScore").textContent =
+    "Your Score: " + totalScore + " / " + questions.length;
+
+  if (totalScore === questions.length) {
+
+    document.getElementById("finalMessage").textContent =
+      "Outstanding! You answered every question correctly!";
+
+  } else if (totalScore >= 6) {
+
+    document.getElementById("finalMessage").textContent =
+      "Excellent effort! You have a very good understanding of branchless banking.";
+
+  } else if (totalScore >= 3) {
+
+    document.getElementById("finalMessage").textContent =
+      "Good try! You are learning about different banking services.";
+
+  } else {
+
+    document.getElementById("finalMessage").textContent =
+      "Keep learning! Thank you for participating.";
+
+  }
+
+}
+
+function restartGame() {
+
+  currentQuestion = 0;
+  totalScore = 0;
+
+  document.getElementById("result").style.display = "none";
+  document.getElementById("game").style.display = "block";
+
+  loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
 
 </body>
 </html>
